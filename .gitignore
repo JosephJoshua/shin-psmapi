@@ -20,3 +20,9 @@ logs/
 
 .env
 nginx/
+
+# Desktop app build served from /download (too large for git)
+static/Release.zip
+
+# Server-side config backups
+*.bak-*

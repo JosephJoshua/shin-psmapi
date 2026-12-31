@@ -7,10 +7,10 @@ import (
 )
 
 type GetAllServisanForm struct {
-	SearchQuery 	 string                 `form:"q"`
-	SearchBy    	 utils.ServisanSearchBy `form:"by" binding:"servisan_search_by_col"`
-	MinDate     	 time.Time              `form:"min_date"`
-	MaxDate     	 time.Time              `form:"max_date"`
+	SearchQuery  string                 `form:"q"`
+	SearchBy     utils.ServisanSearchBy `form:"by" binding:"servisan_search_by_col"`
+	MinDate      time.Time              `form:"min_date"`
+	MaxDate      time.Time              `form:"max_date"`
 }
 
 type ServisanLabaRugiReportForm struct {
@@ -24,9 +24,9 @@ type ServisanSisaReportForm struct {
 }
 
 type ServisanTeknisiReportForm struct {
-	MinDate    time.Time `form:"min_date"`
-	MaxDate    time.Time `form:"max_date"`
-	IDTeknisi  int 	  	 `form:"id_teknisi"`
+	MinDate   time.Time `form:"min_date"`
+	MaxDate   time.Time `form:"max_date"`
+	IDTeknisi int       `form:"id_teknisi"`
 }
 
 type CreateServisanForm struct {
@@ -62,13 +62,13 @@ type UpdateServisanForm struct {
 	Kelengkapan       *string               `json:"kelengkapan" binding:"omitempty,max=128"`
 	Warna             *string               `json:"warna" binding:"omitempty,max=128"`
 	KataSandiPola     *string               `json:"kata_sandi_pola" binding:"omitempty,max=128"`
-	IDTeknisi         *int                  `json:"id_teknisi" binding:"omitempty"`
-	IDSales           *int                  `json:"id_sales" binding:"omitempty"`
+	IDTeknisi         *int                  `json:"id_teknisi"`
+	IDSales           *int                  `json:"id_sales"`
 	Status            *utils.StatusServisan `json:"status" binding:"omitempty,status_servisan"`
-	TanggalKonfirmasi time.Time             `json:"tanggal_konfirmasi"`
+	TanggalKonfirmasi time.Time            `json:"tanggal_konfirmasi"`
 	IsiKonfirmasi     *string               `json:"isi_konfirmasi" binding:"omitempty,max=512"`
-	Biaya             *float64              `json:"biaya" binding:"omitempty"`
+	Biaya             *float64              `json:"biaya"`
 	Diskon            *int                  `json:"diskon" binding:"omitempty,min=0,max=100"`
-	DP                *float64              `json:"dp" binding:"omitempty"`
-	TambahanBiaya     *float64              `json:"tambahan_biaya" binding:"omitempty"`
+	DP                *float64              `json:"dp"`
+	TambahanBiaya     *float64              `json:"tambahan_biaya"`
 }
