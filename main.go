@@ -10,6 +10,7 @@ import (
 
 	"github.com/JosephJoshua/shin-psmapi/conf"
 	"github.com/JosephJoshua/shin-psmapi/db"
+	"github.com/JosephJoshua/shin-psmapi/middleware"
 	"github.com/JosephJoshua/shin-psmapi/utils"
 	"github.com/gin-gonic/gin"
 	"github.com/gin-gonic/gin/binding"
@@ -26,6 +27,8 @@ func main() {
 	gin.DefaultWriter = io.MultiWriter(logFile, os.Stdout)
 
 	r := gin.Default()
+	r.Use(middleware.NormalizeDateTimeQuery())
+
 	db.Init()
 
 	authMiddleware, err := conf.InitJWTMiddleware()
