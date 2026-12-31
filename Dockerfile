@@ -3,7 +3,7 @@
 # ------
 # Builds the application.
 # ------
-FROM golang:1.20 AS build
+FROM golang:1.26.12 AS build
 WORKDIR /app
 
 COPY go.mod go.sum ./
